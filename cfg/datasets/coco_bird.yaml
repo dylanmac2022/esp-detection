@@ -1,5 +1,5 @@
 path: datasets/coco_bird
-train: images/train
+train: images/val
 val: images/val
 
 names:

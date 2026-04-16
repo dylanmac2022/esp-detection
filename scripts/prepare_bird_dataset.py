@@ -144,18 +144,12 @@ def main():
     if not val_img_dir.exists():
         extract_zip(val_zip, tmp_dir)
 
-    # For training, we can use val set images initially or download full train set
-    # Let's check if train images exist
+    # Use val images for training too (avoids 18GB train download).
+    # Val2017 has ~150 bird images — enough for the small ESPDet Pico model.
     train_img_dir = tmp_dir / "train2017"
     if not train_img_dir.exists():
-        print("\n  Train images not found. Downloading (this is ~18GB)...")
-        print("  You can skip this and use val images for both train/val as a quick start.")
-        try:
-            download_file(COCO_ANNOTATIONS["images_train"], train_zip)
-            extract_zip(train_zip, tmp_dir)
-        except KeyboardInterrupt:
-            print("\n  Skipped train download. Using val images for both splits.")
-            train_img_dir = val_img_dir
+        print("\n  Using val images for both train/val splits (skipping 18GB train download).")
+        train_img_dir = val_img_dir
 
     # Step 3: Convert to YOLO format
     print("\nStep 3: Converting annotations to YOLO format...")

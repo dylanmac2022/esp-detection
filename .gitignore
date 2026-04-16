@@ -5,3 +5,15 @@ runs/
 .vscode/
 build/
 .idea/
+
+# Downloaded datasets and temp files
+tmp_coco/
+datasets/coco_bird/images/
+datasets/coco_bird/labels/
+deploy/bird_calib/
+deploy/bird_test.jpg
+*.espdl
+
+# Build outputs
+doorbell_demo/build/
+doorbell_demo/managed_components/
