@@ -29,9 +29,8 @@ ESPDet::ESPDet(const char *model_name, float score_thr, float nms_thr)
     m_image_preprocessor = new dl::image::ImagePreprocessor(
         m_model, {0, 0, 0}, {255, 255, 255}, dl::image::DL_IMAGE_CAP_RGB565_BIG_ENDIAN);
 #endif
-    m_image_preprocessor->enable_letterbox({114, 114, 114});
     m_postprocessor = new dl::detect::ESPDetPostProcessor(
-        m_model, m_image_preprocessor, score_thr, nms_thr, 10, {{8, 8, 4, 4}, {16, 16, 8, 8}, {32, 32, 16, 16}});
+        m_model, score_thr, nms_thr, 10, {{8, 8, 4, 4}, {16, 16, 8, 8}, {32, 32, 16, 16}});
 }
 } // namespace bird_detect
 
@@ -39,8 +38,8 @@ BirdDetect::BirdDetect(model_type_t model_type, bool lazy_load) : m_model_type(m
 {
     switch (model_type) {
     case model_type_t::ESPDET_PICO_224_224_BIRD:
-        m_score_thr[0] = bird_detect::ESPDet::default_score_thr;
-        m_nms_thr[0] = bird_detect::ESPDet::default_nms_thr;
+        m_score_thr = bird_detect::ESPDet::default_score_thr;
+        m_nms_thr = bird_detect::ESPDet::default_nms_thr;
         break;
     }
     if (lazy_load) {
@@ -55,7 +54,7 @@ void BirdDetect::load_model()
     switch (m_model_type) {
     case model_type_t::ESPDET_PICO_224_224_BIRD:
 #if CONFIG_FLASH_ESPDET_PICO_224_224_BIRD || CONFIG_BIRD_DETECT_MODEL_IN_SDCARD
-        m_model = new bird_detect::ESPDet("espdet_pico_224_224_bird.espdl", m_score_thr[0], m_nms_thr[0]);
+        m_model = new bird_detect::ESPDet("espdet_pico_224_224_bird.espdl", m_score_thr, m_nms_thr);
 #else
         ESP_LOGE("bird_detect", "espdet_pico_224_224_bird is not selected in menuconfig.");
 #endif

@@ -45,6 +45,24 @@ dependencies:
       registry_url: https://components.espressif.com
       type: service
     version: 1.1.4
+  espressif/esp-dl:
+    component_hash: 996c9d5ae81ebbb38d3e70314cccdae6e2ae0908842fad3512cff60db734635c
+    dependencies:
+    - name: espressif/esp_new_jpeg
+      registry_url: https://components.espressif.com
+      require: private
+      version: ^0.6.1
+    - name: idf
+      require: private
+      version: '>=5.3'
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    targets:
+    - esp32
+    - esp32s3
+    - esp32p4
+    version: 3.1.5
   espressif/esp-dsp:
     component_hash: 619639efc18cfa361a9e423739b9b0ffc14991effc6c027f955c2f2c3bf1754b
     dependencies:
@@ -162,7 +180,7 @@ dependencies:
       type: service
     version: 0.7.11
   espressif/esp_codec_dev:
-    component_hash: d67021bdb3f619cebabdfabd4507d978dfa5cddf3ae8db4752b23843cf2cc2d9
+    component_hash: 54870f7a66dd93367b4153dedb22299efadf8b7b2ead322cdebc7c92a542fa35
     dependencies:
     - name: idf
       require: private
@@ -170,7 +188,7 @@ dependencies:
     source:
       registry_url: https://components.espressif.com/
       type: service
-    version: 1.5.6
+    version: 1.5.7
   espressif/esp_h264:
     component_hash: fa5daaebc8a304f0b79bc57e51aab43e0a03eabc2ba3865bff4063c56b5d4564
     dependencies:
@@ -263,7 +281,7 @@ dependencies:
       type: service
     version: 1.2.0
   espressif/esp_new_jpeg:
-    component_hash: 2f06f88e94fbc781b26a9be4291ff4ffc88596c90436a1e1358a7a38296b44ae
+    component_hash: e6af208a875abd0ecfc0213d3751a11b504b463ebde6930f24096047925fa5c1
     dependencies: []
     source:
       registry_url: https://components.espressif.com
@@ -277,7 +295,7 @@ dependencies:
     - esp32c3
     - esp32c5
     - esp32c6
-    version: 1.0.0
+    version: 0.6.1
   espressif/esp_sccb_intf:
     component_hash: c071b189e49f40940722aea01a5489f873385cc39cd5b14012341135b85d1a9d
     dependencies:
@@ -483,6 +501,7 @@ dependencies:
     version: 0.9.0
 direct_dependencies:
 - esp_peer
+- espressif/esp-dl
 - espressif/esp_audio_codec
 - espressif/esp_audio_effects
 - espressif/esp_capture
@@ -499,6 +518,6 @@ direct_dependencies:
 - idf
 - tempotian/av_render
 - tempotian/media_lib_sal
-manifest_hash: a5c554da6855ff1531b73ed890ef08ce2e8af2d2302d3ee44f6f4562eebff6af
+manifest_hash: a8fcf34fd3f2726d6eb22eda5e540015329021bb7b566219ae41146d7d271b2e
 target: esp32p4
 version: 2.0.0

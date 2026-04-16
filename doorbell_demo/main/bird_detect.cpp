@@ -16,7 +16,7 @@
 #include "cloud_upload.h"
 #include "iot_mqtt.h"
 #include "settings.h"
-#include "dl_image.hpp"
+#include "dl_image_define.hpp"
 
 static const char *TAG = "BIRD_DETECT";
 
@@ -94,8 +94,13 @@ static void bird_detect_task(void *arg)
         int64_t t_start = esp_timer_get_time();
 
         /* Run inference — the model handles RGB565-to-RGB888 conversion + letterbox internally */
-        auto results = detector.run(frame.data, {(int)frame.height, (int)frame.width, 3},
-                                    DL_IMAGE_PIX_TYPE_RGB565);
+        dl::image::img_t img = {
+            .data     = frame.data,
+            .width    = (uint16_t)frame.width,
+            .height   = (uint16_t)frame.height,
+            .pix_type = DL_IMAGE_PIX_TYPE_RGB565,
+        };
+        auto &results = detector.run(img);
 
         int64_t t_end = esp_timer_get_time();
         int inference_ms = (int)((t_end - t_start) / 1000);

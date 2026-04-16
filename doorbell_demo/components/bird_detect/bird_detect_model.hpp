@@ -20,6 +20,8 @@ public:
                bool lazy_load = false);
 
 private:
-    void load_model() override;
+    void load_model();
     model_type_t m_model_type;
+    float m_score_thr;
+    float m_nms_thr;
 };
