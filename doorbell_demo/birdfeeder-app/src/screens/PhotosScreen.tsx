@@ -81,14 +81,20 @@ export default function PhotosScreen() {
 
   const renderItem = ({ item }: { item: EventItem }) => {
     const time = new Date(item.eventTs).toLocaleString();
+    const hasSpecies = !!item.species && item.species !== 'Unknown Bird';
     return (
       <TouchableOpacity
         style={styles.thumbContainer}
         onPress={() => openPreview(item.eventId)}
       >
         <View style={styles.thumbPlaceholder}>
-          <Text style={styles.thumbIcon}>📷</Text>
+          <Text style={styles.thumbIcon}>{hasSpecies ? '🐦' : '📷'}</Text>
         </View>
+        {hasSpecies && (
+          <Text style={styles.speciesLabel} numberOfLines={1}>
+            {item.species} ({Math.round(item.speciesConfidence || 0)}%)
+          </Text>
+        )}
         <Text style={styles.thumbTime} numberOfLines={1}>
           {time}
         </Text>
@@ -157,7 +163,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   thumbIcon: { fontSize: 32 },
-  thumbTime: { color: '#888', fontSize: 10, marginTop: 4, textAlign: 'center' },
+  speciesLabel: { color: '#2ecc71', fontSize: 10, marginTop: 2, textAlign: 'center', fontWeight: '600' },
+  thumbTime: { color: '#888', fontSize: 10, marginTop: 2, textAlign: 'center' },
   emptyIcon: { fontSize: 48, marginBottom: 12 },
   emptyText: { color: '#e0e0e0', fontSize: 18, fontWeight: '600', marginBottom: 8 },
   emptySubtext: { color: '#888', fontSize: 13, textAlign: 'center', lineHeight: 20 },

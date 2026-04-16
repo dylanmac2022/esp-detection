@@ -181,3 +181,23 @@ bool mqtt_client_is_connected(void)
 {
     return connected;
 }
+
+int mqtt_publish_detection(const char *json_msg)
+{
+    if (!mqtt_handle || !connected) {
+        ESP_LOGW(TAG, "MQTT not connected, cannot publish detection");
+        return -1;
+    }
+
+    char topic[128];
+    snprintf(topic, sizeof(topic), "%s/%s/detections", MQTT_TOPIC_PREFIX, DEVICE_ID);
+
+    int msg_id = esp_mqtt_client_publish(mqtt_handle, topic, json_msg, strlen(json_msg), 0, 0);
+    if (msg_id < 0) {
+        ESP_LOGE(TAG, "Failed to publish detection event");
+        return -1;
+    }
+
+    ESP_LOGI(TAG, "Published detection to %s (msg_id=%d)", topic, msg_id);
+    return 0;
+}

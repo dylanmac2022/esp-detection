@@ -1,0 +1,6 @@
+version: "0.1.0"
+license: "MIT"
+description: Bird detection model for ESP32-P4 smart bird feeder.
+dependencies:
+  espressif/esp-dl:
+    version: "^3.1.3"

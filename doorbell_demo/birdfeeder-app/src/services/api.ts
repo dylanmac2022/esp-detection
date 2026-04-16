@@ -70,6 +70,9 @@ export interface EventItem {
     snapshot?: string;
     video?: string;
   };
+  /** Lab 9: Bird species classification results */
+  species?: string;
+  speciesConfidence?: number;
 }
 
 /**

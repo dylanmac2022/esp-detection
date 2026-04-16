@@ -35,6 +35,14 @@ void mqtt_client_stop(void);
  */
 bool mqtt_client_is_connected(void);
 
+/**
+ * @brief  Publish a bird detection event via MQTT
+ *
+ * @param[in]  json_msg  JSON string with detection details
+ * @return  0 on success
+ */
+int mqtt_publish_detection(const char *json_msg);
+
 #ifdef __cplusplus
 }
 #endif

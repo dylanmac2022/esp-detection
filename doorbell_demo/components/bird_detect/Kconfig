@@ -1,0 +1,47 @@
+menu "models: bird_detect"
+    config FLASH_ESPDET_PICO_224_224_BIRD
+        bool "flash espdet_pico_224_224_bird"
+        depends on !BIRD_DETECT_MODEL_IN_SDCARD
+        default y
+
+    choice
+        prompt "default bird detect model"
+        default ESPDET_PICO_224_224_BIRD
+        help
+            default bird_detect model
+        config ESPDET_PICO_224_224_BIRD
+            bool "espdet_pico_224_224_bird"
+            depends on BIRD_DETECT_MODEL_IN_SDCARD || FLASH_ESPDET_PICO_224_224_BIRD
+    endchoice
+
+    config DEFAULT_BIRD_DETECT_MODEL
+        int
+        default 0 if ESPDET_PICO_224_224_BIRD
+
+    choice
+        prompt "bird detect model location"
+        default BIRD_DETECT_MODEL_IN_FLASH_RODATA
+        help
+            bird_detect model storage location
+        config BIRD_DETECT_MODEL_IN_FLASH_RODATA
+            bool "flash_rodata"
+        config BIRD_DETECT_MODEL_IN_FLASH_PARTITION
+            bool "flash_partition"
+        config BIRD_DETECT_MODEL_IN_SDCARD
+            bool "sdcard"
+    endchoice
+
+    config BIRD_DETECT_MODEL_LOCATION
+        int
+        default 0 if BIRD_DETECT_MODEL_IN_FLASH_RODATA
+        default 1 if BIRD_DETECT_MODEL_IN_FLASH_PARTITION
+        default 2 if BIRD_DETECT_MODEL_IN_SDCARD
+
+    config BIRD_DETECT_MODEL_SDCARD_DIR
+        string "bird_detect model sdcard dir"
+        default "models/s3" if IDF_TARGET_ESP32S3
+        default "models/p4" if IDF_TARGET_ESP32P4
+        depends on BIRD_DETECT_MODEL_IN_SDCARD
+        help
+            Directory of models relative to sdcard mount point.
+endmenu

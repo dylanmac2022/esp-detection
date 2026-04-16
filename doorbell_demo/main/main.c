@@ -24,6 +24,7 @@
 #include "esp_capture.h"
 #include "iot_mqtt.h"
 #include "cloud_upload.h"
+#include "bird_detect.h"
 
 static const char *TAG = "Lab7_Main";
 
@@ -312,6 +313,12 @@ void app_main(void)
     //         opens camera + mic as a synchronized capture source, and
     //         sets up the local playback path (speaker + optional LCD).
     media_sys_buildup();
+
+    // Step 4b: Start on-device bird detection AI inference task.
+    //          Uses a dedicated capture sink (224x224 RGB565) to run the
+    //          ESPDet bird detection model and auto-capture on detection.
+    ESP_LOGI(TAG, "Starting bird detection AI...");
+    bird_detect_start(media_sys_get_capture_handle());
 
     // Step 5: Start the serial console (USB/UART) with CLI commands like
     //         snap, rec start/stop, wifi, leave, etc. for manual testing.
